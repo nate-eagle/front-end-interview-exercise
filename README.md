@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Frontend Interview Exercise
 
-## Getting Started
+A Next.js + Tailwind app that searches for books using the [Open Library API](https://openlibrary.org/developers/api). The app is functional but minimal — your job is to improve it.
 
-First, run the development server:
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) and try searching for some books.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## The exercise
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The core search functionality is already wired up via a Next.js server action (`app/actions.ts`). The UI works but is intentionally bare-bones. We'd like to see you improve it.
 
-## Learn More
+Some things you might consider (in no particular order):
 
-To learn more about Next.js, take a look at the following resources:
+- **Book covers** — the API returns a `cover_i` field. Covers can be loaded from:
+  `https://covers.openlibrary.org/b/id/{cover_i}-M.jpg`
+  (Next.js `<Image>` is already configured to allow this domain.)
+- **Loading state** — the `isPending` flag from `useActionState` is available but barely used
+- **Empty and error states** — what should the UI show before a search, when there are no results, or when something goes wrong?
+- **Result layout** — a flat list works, but there may be better ways to present the data
+- **Search UX** — are there improvements to the search interaction you'd make?
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Feel free to restructure files, add components, or change anything you like. There are no wrong answers — we're interested in your instincts and how you think through tradeoffs.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## API reference
 
-## Deploy on Vercel
+The `Book` type (from `app/actions.ts`) has the following fields:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Field | Type | Notes |
+|---|---|---|
+| `key` | `string` | Unique identifier, e.g. `/works/OL12345W` |
+| `title` | `string` | Book title |
+| `author_name` | `string[]` | List of author names |
+| `first_publish_year` | `number` | Year first published |
+| `cover_i` | `number` | Cover image ID (see above) |
+| `number_of_pages_median` | `number` | Median page count across editions |
+| `subject` | `string[]` | List of subjects/genres |
